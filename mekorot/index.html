@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ממקורות לבחירה: המדריך</title>
+<meta name="description" content="מדריך אינטראקטיבי למורים על עבודה ב-NotebookLM: תפקיד לכל מקור, שישה שלבים, פרומפטים להעתקה וכרטיס ניווט.">
+<meta property="og:title" content="ממקורות לבחירה: המדריך">
+<meta property="og:description" content="איך מחברים ב-NotebookLM בין מקורות עם תפקידים שונים, ומגיעים למענים שונים לתלמידים.">
+<meta property="og:image" content="https://yeelaagai-design.github.io/notebooklm-guide/mekorot/img/hero.jpg">
+<meta property="og:url" content="https://yeelaagai-design.github.io/notebooklm-guide/mekorot/">
+<link rel="icon" href="img/logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Gveret+Levin&family=Assistant:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fbf8fd;--plum:#3a1c46;--violet:#7a3f9e;--navy:#1d2559;--lilac:#e9dcf2;--line:#d5bfe4;--apricot:#ffb067;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--plum);font:18px/1.6 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Karantina,Assistant,Arial,sans-serif;font-weight:700;line-height:.95;margin:0}
+h2{font-size:clamp(44px,6vw,64px)} h3{font-size:36px}
+p{margin:0;max-width:62ch} img{max-width:100%;display:block}
+.hand{font-family:"Gveret Levin",Assistant,cursive;color:var(--violet);font-size:32px;line-height:1.2}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(5vw,16px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--violet);background:var(--white);padding:6px 18px;font-weight:600}
+button.main{background:var(--violet);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;overflow:hidden}
+.hero>img{width:100%;height:auto;min-height:520px;object-fit:cover;object-position:left}
+.hero .say{position:absolute;inset-block:0;right:max(5vw,16px);width:40%;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-bottom:6%}
+.hero h1{font-size:clamp(80px,11vw,160px);line-height:.84}
+.hero .logo{width:230px;height:auto}
+.hero p{font-size:22px;font-weight:600;color:var(--navy)}
+.hero .go{display:flex;flex-wrap:wrap;gap:10px}.hero a{background:var(--violet);color:#fff;text-decoration:none;font-weight:700;padding:10px 26px;border-radius:10px}
+@media(max-width:860px){.hero>img{min-height:0;height:300px;width:100%;object-fit:cover}.hero .say{position:static;width:auto;padding:8px 16px 28px}}
+</style>
+<header class="hero">
+<img src="img/hero.jpg" alt="שני דפים תפורים זה לזה בחוט סגול, ומאחוריהם טבעות וכובע אקדמי" width="1920" height="1080">
+<div class="say">
+<img class="logo" src="img/logo.png" alt="יעלה אגאי, טכנופדגוגיה ובינה מלאכותית בחינוך">
+<h1>ממקורות לבחירה</h1>
+<p>איך מחברים ב־NotebookLM בין מסמך אוריינות לתוכן מהמקצוע שלכם, ומגיעים למענים שונים לתלמידים. שישה שלבים, עם דוגמה מלאה על זיהום אוויר.</p>
+<div class="go"><a href="#practice">מתחילים</a><button type="button" class="nv">כרטיס ניווט</button></div>
+</div>
+</header>
+
+<style>
+.prac{padding-block:52px 44px}
+.prac .q{font-size:22px;margin-top:14px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px}
+.four div{display:grid;align-content:start}
+.four img{width:100%;height:auto}
+.four h3{text-align:center;padding:0 8px}.four p{padding:8px 14px 0;text-align:center;font-size:17px}
+@media(max-width:760px){.four{grid-template-columns:1fr 1fr;row-gap:26px}.four p{padding-inline:6px}}
+</style>
+<section class="prac" id="practice"><div class="wrap">
+<h2>הפרקטיקה שמאחורי המדריך</h2>
+<p class="q">מתחילים משאלה, ורק אחריה מהכלי: מי התלמיד שלי שלא מתחבר לדף העבודה או לטקסט המסורתי? ממנה יוצאים למרחב אחד, ובו ארבע תחנות של למידה.</p>
+<div class="four">
+<div><img src="img/st1.jpg" alt="דפי מקור" width="430" height="440"><h3>מקורות ידע</h3><p>מתחילים ממה שסומכים עליו: חומרי המקצוע לצד מסמכים שמכוונים את העבודה, ולכל מקור תפקיד.</p></div>
+<div><img src="img/st2.jpg" alt="שני דפים תפורים זה לזה" width="430" height="440"><h3>חיבור לאוריינות</h3><p>שואלים איך מסמך אחד נראה בתוך השני. המיומנות מובילה את התוכן.</p></div>
+<div><img src="img/st3.jpg" alt="קול, תמונה ומדרגות" width="430" height="440"><h3>ייצוג תוכן</h3><p>אותו תוכן נשמע, נראה ומתפרק לצעדים. המורה מאשר תכנון לפני שמפיקים.</p></div>
+<div><img src="img/st4.jpg" alt="שלוש דלתות, אחת פתוחה" width="430" height="440"><h3>בחירה והתאמה</h3><p>מציעים לכולם כמה דרכים, והתלמיד בוחר מאיפה להתחיל.</p></div>
+</div>
+</div></section>
+
+<style>
+.roles{padding-block:8px 60px}
+.roles .lead{font-size:20px;margin-top:14px}
+.ex{border-top:3px solid var(--apricot);padding-top:14px;margin-top:26px;display:grid;gap:6px}
+.ex p{font-size:20px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+.rl button{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 14px;width:100%;text-align:start;font-weight:400;border:0;border-bottom:2px solid var(--line);border-radius:0;background:transparent;padding:14px 8px}
+.rl button::before{content:"";grid-row:1/4;width:24px;height:24px;margin-top:4px;border:2px solid var(--violet);border-radius:6px;background:#fff}
+.rl button[aria-pressed=true]{background:var(--lilac)}
+.rl button[aria-pressed=true]::before{background:linear-gradient(var(--violet),var(--violet)) center/12px 12px no-repeat #fff}
+.rl strong{font-size:20px}.rl b{color:var(--violet)}.rl small{font-size:16px;color:var(--navy)}
+.roles .txt{white-space:pre-line}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="roles" id="roles"><div class="wrap">
+<h2>לכל מקור יש תפקיד</h2>
+<p class="lead">מקורות המידע לא חייבים להיות רק תוכן הלימוד. אפשר להכניס למחברת גם מתווה, מסמך אסטרטגיה, מסמך מדיניות או נתונים על רמות בכיתה. כשמגדירים לכל מקור תפקיד אחר, המקורות עולים קומה: הם כבר לא רק מידע לסכם, הם מנחים את התכנון.</p>
+<div class="ex"><h3>איך זה נראה בפועל</h3><p>התלמידים לומדים את התוכן של תחום הדעת, ומיישמים בתוכו את האוריינות הלשונית. חומרי המקצוע קובעים <b>מה</b> לומדים, ומסמך האוריינות קובע <b>איך</b> עובדים עם התוכן.</p></div>
+<h3 style="margin-top:34px">אילו מקורות יש לכם?</h3>
+<p>מסמנים את המקורות שתכניסו, והפרומפט מגדיר לכל אחד את התפקיד שלו. אחרי ההעתקה מחליפים את [שם המקור] בשם שמופיע במחברת שלכם.</p>
+<div class="rgrid"><div class="rl" id="rl"></div><div class="prompt" data-p="roles"></div></div>
+</div></section>
+
+<style>
+.mine{background:var(--plum);color:#f7effb;padding-block:44px}
+.mine .hand{color:#dcb8f0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:22px}
+.fields label{display:grid;gap:4px;font-weight:600}
+.fields input,.fields select{width:100%;min-height:48px;border:0;border-radius:10px;background:#fff;color:var(--plum);padding:6px 14px}
+.mine .note{margin-top:14px;font-size:16px;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav div{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:var(--plum);text-decoration:none;font-weight:600;padding:8px 14px;border-radius:10px;min-height:44px}
+nav a.done{background:var(--lilac)} nav a.done::after{content:" בוצע";color:var(--violet);font-weight:700}
+</style>
+<section class="mine" id="mine"><div class="wrap">
+<h2>קודם, החומר שלכם</h2>
+<p style="margin-top:10px">ממלאים פעם אחת, וכל הפרומפטים במדריך מתאימים את עצמם למקצוע ולכיתה.</p>
+<div class="fields">
+<label for="f-subj">מקצוע<input id="f-subj" list="l-subj" value="מדעים"></label>
+<label for="f-grade">כיתה<select id="f-grade"><option>ז'</option><option>ח'</option><option selected>ט'</option><option>י'</option><option>י"א</option><option>י"ב</option></select></label>
+<label for="f-topic">נושא היחידה<input id="f-topic" value="זיהום אוויר"></label>
+<label for="f-skill">יכולת לשונית במוקד<select id="f-skill"><option>איתור מידע, פרשנות והיסק</option><option>מיזוג מידע ממקורות מרובים</option><option>הערכה ביקורתית</option><option>הבעה בעל פה</option><option>הבעה בכתב</option></select></label>
+</div>
+<datalist id="l-subj"><option>מדעים</option><option>היסטוריה</option><option>אזרחות</option><option>תנ"ך</option><option>ספרות</option><option>מתמטיקה</option><option>גאוגרפיה</option><option>אנגלית</option></datalist>
+<p class="note">הדוגמה שכבר מופיעה כאן מלווה את כל המדריך. המילוי נשמר רק בדפדפן שלכם.</p>
+</div></section>
+<nav aria-label="שלבי המדריך"><div class="wrap" id="nav"></div></nav>
+
+<style>
+main{padding-block:32px 60px}
+.step{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:24px;position:relative}
+.step>.node{position:relative}
+.step>.node::before{content:"";position:absolute;top:0;bottom:0;right:37px;width:9px;border-radius:5px;background:var(--line)}
+.step.done>.node::before{background:repeating-linear-gradient(180deg,#cfa6e6 0 8px,#7a3f9e 8px 17px)}
+.step>.node svg{position:relative;width:84px;height:84px;display:block;background:var(--bg);border-radius:50%}
+.step .b{padding-bottom:72px;display:grid;gap:22px}
+.step h2{padding-top:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
+.shot{padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:block;width:100%;min-height:0;cursor:zoom-in}
+.shot img{width:100%;height:auto} figure{margin:0;display:grid;gap:8px} figcaption{font-size:16px;color:var(--navy)}
+ol.do{margin:0;padding-inline-start:26px;display:grid;gap:10px} ol.do li::marker{font-weight:700;color:var(--violet)}
+.prompt{background:var(--plum);color:#f7effb;border-radius:14px;padding:22px 24px;display:grid;gap:14px}
+.prompt h3{color:#fff} .prompt .txt{font-size:20px;line-height:1.55;max-width:none;overflow-wrap:anywhere}
+.prompt .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg button{background:transparent;border-color:#a97cc4;color:#f7effb}.seg button[aria-pressed=true]{background:#e9dcf2;color:var(--plum);border-color:#e9dcf2}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.prompt .copy{background:var(--apricot);border-color:var(--apricot);color:var(--plum)}
+.why{border-top:3px solid var(--apricot);padding-top:12px;font-size:18px}
+.check{justify-self:start}
+.step.done .check{background:var(--violet);color:#fff}
+.parts{display:flex;flex-wrap:wrap;gap:10px}.parts button[aria-pressed=true]{background:var(--lilac)}
+mark{background:var(--apricot);color:var(--plum);border-radius:4px;padding:0 3px}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.needs button{text-align:start;padding:16px 18px;font-size:19px;line-height:1.35}.needs button[aria-pressed=true]{background:var(--violet);color:#fff}
+.ans{background:var(--lilac);border-radius:14px;padding:22px 24px}.ans ul{margin:10px 0 0;padding-inline-start:22px;display:grid;gap:8px}
+dialog{border:0;padding:0;border-radius:14px;max-width:min(96vw,1200px);max-height:94vh;overflow:auto;background:#fff}
+dialog::backdrop{background:#3a1c46cc}dialog button{position:sticky;top:8px;margin:8px;z-index:1}
+@media(max-width:600px){.step{grid-template-columns:44px minmax(0,1fr);column-gap:12px}.step>.node svg{width:44px;height:44px}.step>.node::before{right:18px;width:7px}}
+</style>
+<main class="wrap" id="steps">
+
+<section class="step" id="literacy"><div class="node"></div><div class="b">
+<h2>מכניסים את מקור האוריינות</h2>
+<p>פותחים מחברת חדשה ומתחילים מהמסמך האסטרטגי, זה שאומר לאן רוצים להגיע. בדוגמה שלנו זה עמוד האוריינות הלשונית מהמרחב הפדגוגי של משרד החינוך.</p>
+<div class="two">
+<figure><button class="shot" type="button"><img src="img/add.png" alt="חלון הוספת מקורות: חיפוש באינטרנט, העלאת קבצים, אתרים, Drive, ספרי לימוד וטקסט שהועתק" width="879" height="664"></button><figcaption>החלון שנפתח בלחיצה על "מקורות". לעמוד אינטרנט בוחרים "אתרים" ומדביקים קישור.</figcaption></figure>
+<figure><button class="shot" type="button"><img src="img/literacy.png" alt="מקור האוריינות הלשונית פתוח במחברת, עם תקציר אוטומטי" width="664" height="905" style="max-height:420px;object-fit:cover;object-position:top"></button><figcaption>לחיצה על המקור פותחת אותו עם תקציר. כאן בודקים שנכנס המסמך הנכון.</figcaption></figure>
+</div>
+<p class="why">מתחילים מהאוריינות כדי שהיא תוביל את התכנון, ולא תתווסף אליו בסוף.</p>
+</div></section>
+
+<section class="step" id="subject"><div class="node"></div><div class="b">
+<h2>מוסיפים מקורות מתחום הדעת</h2>
+<div class="two">
+<div style="display:grid;gap:18px">
+<p>עכשיו נכנס התוכן שאתם מלמדים. בדוגמה יש שישה מקורות על זיהום אוויר: מילון מונחים, חומרי מט"ח, עמודים מהמרחב הפדגוגי, יישומון "אוויר בסביבה" ומדריך למורה.</p>
+<ol class="do">
+<li>אין לכם מקור מוכן? כותבים את הנושא ב"חיפוש מקורות חדשים באינטרנט" ובוחרים מהתוצאות.</li>
+<li>עוברים על הרשימה ומוחקים מה שלא מתאים לכיתה.</li>
+<li>מוודאים שכל המקורות מסומנים לפני שעוברים לצ'אט.</li>
+</ol>
+</div>
+<figure><button class="shot" type="button"><img src="img/sources.png" alt="רשימת המקורות במחברת: מקור האוריינות ושישה מקורות על זיהום אוויר" width="664" height="575"></button><figcaption>מקור אחד של אוריינות, שישה של תוכן. התיבות ריקות כי הצילום נעשה אחרי שעברנו לעבוד עם ההערה (שלב האישור).</figcaption></figure>
+</div>
+<p>יש לכם גם מתווה, מסמך מדיניות או נתונים על רמות בכיתה? זה המקום להוסיף אותם. את התפקידים מגדירים בפרומפט שבחלק <a href="#roles" style="color:var(--violet);font-weight:700">לכל מקור יש תפקיד</a>.</p>
+<p class="why">המחברת עונה מתוך המקורות המסומנים. מה שלא מסומן לא ייכנס לתשובה.</p>
+</div></section>
+
+<section class="step" id="plan"><div class="node"></div><div class="b">
+<h2>מבקשים תכנון שמחבר ביניהם</h2>
+<p>זה הלב של הכלי: פרומפט אחד שמבקש מהמסמך האסטרטגי להופיע בתוך התוכן. הכנסתם כמה סוגי מקורות? שולחים קודם את <a href="#roles" style="color:var(--violet);font-weight:700">פרומפט התפקידים</a>.</p>
+<div class="prompt" data-p="plan"></div>
+<div class="two">
+<figure><button class="shot" type="button"><img src="img/p1.png" alt="צילום הפרומפט הראשון במחברת ותחילת התשובה" width="1150" height="652"></button><figcaption>הפרומפט כפי שנכתב במחברת הדוגמה.</figcaption></figure>
+<figure><button class="shot" type="button"><img src="img/a1.png" alt="התשובה: מטרות העל הלשוניות של היחידה עם הפניות ממוספרות למקורות" width="1150" height="820"></button><figcaption>התשובה פותחת במטרות הלשוניות. המספרים האפורים הם הפניות למקורות.</figcaption></figure>
+</div>
+<div style="display:grid;gap:12px"><h3>ממה הפרומפט בנוי</h3><div class="parts" id="parts"></div><p id="partsay" aria-live="polite"></p></div>
+<p class="why">בודקים את החיבור: לכל פעילות בתשובה צריכה להיות מטרה לשונית לצידה. אם יש רק תוכן, מבקשים שוב.</p>
+</div></section>
+
+<section class="step" id="approve"><div class="node"></div><div class="b">
+<h2>קוראים, מאשרים, שומרים</h2>
+<div class="two">
+<div style="display:grid;gap:18px">
+<p>לפני שמפיקים משהו, המורה מחליט אם התכנון נכון. רק אחרי האישור הוא הופך לבסיס להמשך.</p>
+<ol class="do">
+<li>קוראים את התכנון ולוחצים על שתיים או שלוש הפניות, כדי לראות שהן באמת תומכות במה שכתוב.</li>
+<li>משהו לא מתאים לכיתה? כותבים בצ'אט מה לשנות.</li>
+<li>לוחצים על סמל הנעץ מתחת לתשובה. היא נשמרת כהערה.</li>
+<li>מסמנים ברשימת המקורות רק את ההערה הזאת.</li>
+</ol>
+</div>
+<div style="display:grid;gap:18px">
+<figure><button class="shot" type="button"><img src="img/pin.png" alt="שורת הסמלים מתחת לתשובה, הנעץ ראשון מימין" width="510" height="105"></button><figcaption>הנעץ הוא הסמל הראשון מימין.</figcaption></figure>
+<figure><button class="shot" type="button"><img src="img/note.png" alt="ההערה זיהום האוויר וסביבתו מסומנת, שאר המקורות לא" width="644" height="330"></button><figcaption>רק ההערה "זיהום האוויר וסביבתו" מסומנת.</figcaption></figure>
+</div>
+</div>
+<p class="why">מכאן כל תוצר נשען על התכנון שאישרתם, עם המטרות הלשוניות, ולא על החומר הגולמי. רוצים פרטים נוספים מהמקורות? מסמנים גם אותם.</p>
+</div></section>
+
+<section class="step" id="needs"><div class="node"></div><div class="b">
+<h2>יוצאים אל צורכי התלמידים</h2>
+<p>מתארים למחברת מה התלמידים צריכים, ומבקשים שתתכנן מענים מתוך הסטודיו.</p>
+<div class="prompt" data-p="needs"></div>
+<figure><button class="shot" type="button"><img src="img/p2.png" alt="צילום הפרומפט על צורכי התלמידים" width="1150" height="645"></button><figcaption>הפרומפט במחברת הדוגמה: שלושה צרכים ובקשה אחת.</figcaption></figure>
+<div style="display:grid;gap:12px"><h3>מה התלמיד שלכם צריך?</h3><div class="needs" id="needsb"></div><div class="ans" id="ans" aria-live="polite"></div></div>
+<p class="why">מתארים צורך, לא מתייגים תלמיד. את התוצרים אפשר להציע לכל הכיתה, וכל אחד בוחר מאיפה להתחיל.</p>
+</div></section>
+
+<section class="step" id="make"><div class="node"></div><div class="b">
+<h2>מפיקים בסטודיו</h2>
+<p>עובדים בשתי פעימות: קודם מתכננים את התוצר במילים, ורק אחרי שהתכנון טוב מבקשים ליצור אותו.</p>
+<div class="seg" id="prods" style="--x:1"></div>
+<div id="prod" style="display:grid;gap:22px"></div>
+<p class="why">תוכן שנוצר בבינה מלאכותית עלול לכלול טעויות. לפני שמחלקים לתלמידים, קוראים כל בועה ופותרים את התרגול עד הסוף.</p>
+</div></section>
+</main>
+
+<style>
+.end{background:var(--lilac);padding-block:52px}.end .two{align-items:center}
+.end textarea{font:inherit;color:inherit;width:100%;min-height:96px;border:2px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+footer{padding-block:22px;font-size:16px}
+</style>
+<section class="end"><div class="wrap two">
+<div style="display:grid;gap:14px"><h2>איזה תלמיד שלי ירוויח מזה מחר בבוקר?</h2><p id="count" style="font-weight:700"></p></div>
+<div style="display:grid;gap:10px"><label for="f-plan" style="font-weight:600">מחר בבוקר אני אנסה את זה עם</label><textarea id="f-plan" placeholder="קבוצה או כיתה, באיזה שיעור, ואיזה תוצר"></textarea><button type="button" class="main" id="allcopy" style="justify-self:start">העתקת כל הפרומפטים שלי</button></div>
+</div></section>
+<footer class="wrap"><p>צילומי המסך הם ממחברת הדוגמה, דצמבר 2026, והממשק עשוי להשתנות. NotebookLM מופיע היום בממשק בשם Gemini Notebook.</p></footer>
+<style>
+#nvd{width:min(94vw,820px);padding:26px max(4vw,20px) 30px}
+#nvd header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}#nvd header button{position:static;margin:0}
+#nvd ol{padding-inline-start:30px;display:grid;gap:22px;margin:20px 0}#nvd li::marker{font:700 32px Karantina,Arial,sans-serif;color:var(--violet)}
+.np{background:var(--lilac);border-radius:10px;padding:12px 16px;margin-top:8px;display:grid;gap:8px}.np button{justify-self:start;position:static;margin:0}
+.chk{margin-top:8px;color:var(--navy)}.chk b{color:var(--violet)}
+nav button.nv{flex:none}
+</style>
+<dialog id="nvd" aria-labelledby="nvt"><header><div><h2 id="nvt">כרטיס ניווט</h2><p>פותחים אותו ליד המחברת ועובדים ישר ב־NotebookLM. את מה שבסוגריים מחליפים או משלימים לפי הכיתה שלכם.</p></div><button type="button" id="nvx">סגירה</button></header><ol><li><h3>מקור האוריינות</h3><p>לוחצים על <b>+ מקורות</b>, בוחרים <b>אתרים</b> או <b>העלאת קבצים</b>, ומכניסים את מסמך האוריינות.</p><p class="chk"><b>בודקים:</b> לוחצים על המקור וקוראים את התקציר. זה המסמך הנכון?</p></li><li><h3>מקורות מתחום הדעת</h3><p>מוסיפים מקורות על נושא היחידה. אין מקור מוכן? כותבים את הנושא ב<b>חיפוש מקורות חדשים באינטרנט</b>.</p><p class="chk"><b>בודקים:</b> כל המקורות מסומנים, וגם מסמך האוריינות.</p></li><li><h3>תכנון שמחבר ביניהם</h3><p>כותבים בצ'אט:</p><div class="np"><p>אני מורה ל[מקצוע] בכיתה [שכבה], ומלמד/ת את הנושא [נושא]. עזור לי לתכנן את יחידת ההוראה בדגש על [יכולת לשונית]. כתוב ליד כל פעילות איזו מטרה לשונית באה בה לידי ביטוי.</p><button type="button" class="ncopy">העתקה</button></div><p class="chk"><b>בודקים:</b> ליד כל פעילות כתובה מטרה לשונית. חסר? מבקשים לתקן.</p></li><li><h3>אישור ושמירה</h3><p>לוחצים על <b>הנעץ</b> מתחת לתשובה. ברשימת המקורות מסמנים רק את ההערה שנשמרה.</p><p class="chk"><b>בודקים:</b> פותחים שתיים או שלוש הפניות ורואים שהן תומכות בכתוב.</p></li><li><h3>צרכים ומענים</h3><p>כותבים בצ'אט ומשלימים צורך אמיתי מהכיתה:</p><div class="np"><p>בכיתה שלי יש תלמידים שלומדים בדרכים שונות. יש תלמידים שזקוקים ל______ (השלימו את הצורך של התלמיד, לדוגמה: למידה חזותית), ויש תלמידים שזקוקים ל______ (השלימו צורך אחר, לדוגמה: פירוק לשלבים). תכנן את המענים שאוכל להפיק עבורם מהסטודיו.</p><button type="button" class="ncopy">העתקה</button></div><p class="chk"><b>בודקים:</b> יש יותר מדרך אחת להגיע לאותו תוכן.</p></li><li><h3>הפקה בסטודיו</h3><p>קודם מתכננים, ורק אחרי האישור מפיקים:</p><div class="np"><p>תכנן [קומיקס / פודקאסט / תרגול] על [נושא], וכתוב לי קודם את התכנון במילים.</p><button type="button" class="ncopy">העתקה</button></div><div class="np"><p>מעולה. צור אותו בדיוק לפי התכנון, בעברית, מימין לשמאל.</p><button type="button" class="ncopy">העתקה</button></div><p class="chk"><b>בודקים:</b> קוראים או פותרים את התוצר עד הסוף, ורק אז מחלקים.</p></li></ol><button type="button" class="main" id="nvs" hidden style="position:static;margin:0">הורדת הכרטיס להדפסה</button><p id="nvm" aria-live="polite" style="margin-top:8px"></p></dialog>
+<dialog id="dlg" aria-label="צילום מוגדל"><button type="button" id="dx">סגירה</button><img id="dimg" alt=""></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),K='mekorot-guide-1';
+let S={done:{},mode:{},f:{},need:0,prod:0,part:0};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const F=['f-subj','f-grade','f-topic','f-skill','f-plan'];
+F.forEach(i=>{if(S.f[i]!=null)$(i).value=S.f[i];$(i).addEventListener('input',()=>{S.f[i]=$(i).value;save();if(i!=='f-plan')prompts()})});
+const v=i=>$(i).value.trim();
+const T=()=>v('f-topic')||'הנושא שלי';
+const RO=[
+['חומרי תחום הדעת','מה לומדים','ספר לימוד, מאמר, סרטון או מילון מונחים.',()=>`[שם המקור] הוא מקור התוכן. ממנו קח את הידע והמושגים על "${T()}".`],
+['מסמך אסטרטגיה','איך לומדים','למשל מסמך האוריינות הלשונית.',()=>`[שם המקור] הוא מסמך האסטרטגיה. לפיו קבע איך התלמידים עובדים עם התוכן, בדגש על ${v('f-skill')}.`],
+['מתווה','באיזה מבנה','מתווה יחידה, מבנה שיעור או מתווה הערכה.',()=>'[שם המקור] הוא המתווה. לפיו בנה את הסדר, השלבים והזמנים.'],
+['מסמך מדיניות','מה מחייב','חוזר, הנחיות או תכנית לימודים.',()=>'[שם המקור] הוא מסמך המדיניות. בדוק שהתכנון עומד בדרישות שלו, וציין אם משהו לא תואם.'],
+['נתונים על רמות בכיתה','למי מתאימים','תמונת מצב קבוצתית, בלי שמות ובלי פרטים מזהים.',()=>'[שם המקור] הוא תמונת המצב של הכיתה. לפיו התאם את רמת הקושי, התמיכה והאתגר.']];
+if(!Array.isArray(S.roles))S.roles=[0,1];
+const P={
+roles:{t:'פרומפט התפקידים',m:()=>S.roles.length?`במחברת הזאת לכל מקור יש תפקיד אחר:\n${S.roles.map(i=>RO[i][3]()).join('\n')}\nבכל תשובה שלב בין המקורות לפי התפקידים האלה, וכתוב ליד כל המלצה על איזה מקור היא נשענת.`:'סמנו לפחות מקור אחד ברשימה.'},
+plan:{t:'פרומפט התכנון',o:'אני מורה למדעים לתלמידים בכיתה ט אני מלמדת את הנושא של זיהום אוויר- עזור לי לתכנן את יחידת ההוראה בדגש ובמיקוד על המיומנות הלשוניות, כתוב לי בתכנון מהן המטרות שיבואו לידי ביטוי בפעילויות ובתכנון',m:()=>`אני מורה למקצוע ${v('f-subj')||'שלי'} בכיתה ${v('f-grade')}, ומלמד/ת את הנושא "${T()}". עזור לי לתכנן את יחידת ההוראה בדגש על המיומנות הלשונית: ${v('f-skill')}. כתוב ליד כל פעילות איזו מטרה לשונית באה בה לידי ביטוי.`},
+needs:{t:'פרומפט המענים',o:'בכיתה שלי יש תלמידים שזקוקים להמחשה חזותית כדי להבין תהליכים מדעיים, יש תלמידים שמתקשים בקריאה ארוכה ונדרשים להתאמות שמע , יש תלמידים שזקוקים לפירוק משימה לשלבים כדי לשפר את המוטיבציה שלהם. תתכנן את המענים שאוכל להפיק עבורם מהסטודיו',m:()=>`בכיתה ${v('f-grade')} שלי יש תלמידים שזקוקים להמחשה חזותית כדי להבין את הנושא "${T()}", תלמידים שמתקשים בקריאה ארוכה וזקוקים להתאמות שמע, ותלמידים שזקוקים לפירוק המשימה לשלבים. תכנן את המענים שאוכל להפיק עבורם מהסטודיו, וכתוב איך כל מענה מקדם ${v('f-skill')}.`},
+comic1:{t:'מתכננים את הקומיקס',o:'לתלמידים שצריכים מענה חזותי אני רוצה ליצור קומיקס על הגורמים לזיהום האוויר וההשלכות . לתלמידים המתקשים בקריאה אני רוצה ליצור פודקסט אבל שיהיה אקטואלי ומעניין ומחובר לתלמידים. לתלמידים שזקוקים לפירוק אני רוצה תרגול אינטרקטיבי עם משוב. בוא נתחיל לתכנן את הקומיקס שיהיה לא עמוס ומציג את הרעיון המרכזי, תכתוב לי את התכנון המילולי',m:()=>`לתלמידים שזקוקים למענה חזותי אני רוצה ליצור קומיקס על "${T()}". תכנן קומיקס לא עמוס שמציג את הרעיון המרכזי, וכתוב לי קודם את התכנון המילולי: מה רואים בכל פאנל ומה כתוב בכל בועה.`},
+comic2:{t:'מפיקים את הקומיקס',o:'צור לי את הקומיקס בדיוק על פי התיאור, שיהיה בגודל a4 לאורך בשיקוף מלא מימין לשמאל לעברית',m:()=>'צור לי את הקומיקס בדיוק על פי התיאור, בגודל A4 לאורך, בכיוון קריאה מלא מימין לשמאל, בעברית.'},
+ex1:{t:'מתכננים את התרגול',o:'בוא נעבור לתכנון התרגול האינטרקטיבי שיהיה תרגול מדורג, מגוון , משוב ללמידה, בחירת רמת קושי, סרגל התקדמות, טיימר',m:()=>`בוא נתכנן תרגול אינטראקטיבי על "${T()}" לכיתה ${v('f-grade')}: מדורג ומגוון, עם משוב שמסביר כל תשובה, בחירת רמת קושי, סרגל התקדמות וטיימר שאפשר להשהות. כל שלב יתרגל גם ${v('f-skill')}.`},
+ex2:{t:'מפיקים את התרגול',o:'מעולה. תעבור ליצור את התרגול',m:()=>'מעולה. צור עכשיו את התרגול לפי התכנון.'},
+pod:{t:'הפודקאסט',m:()=>`לתלמידים שמתקשים בקריאה ארוכה אני רוצה ליצור פודקאסט קצר על "${T()}", אקטואלי, מעניין ומחובר לעולם של תלמידי כיתה ${v('f-grade')}. כתוב לי קודם תכנון: שאלת פתיחה, שלושה רגעים מרכזיים ושאלה אחת שהתלמידים עונים עליה בסוף.`}};
+const text=k=>(S.mode[k]==='o'&&P[k].o)?P[k].o:P[k].m();
+async function copy(t,b){const old=b.dataset.l||(b.dataset.l=b.textContent);let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(x){ok=false}a.remove()}
+b.textContent=ok?'הועתק':'לא הצלחתי, סמנו והעתיקו';setTimeout(()=>b.textContent=old,1800)}
+function prompts(){document.querySelectorAll('[data-p]').forEach(d=>{const k=d.dataset.p,o=S.mode[k]==='o';
+if(!d.firstChild){d.innerHTML=`<h3>${P[k].t}</h3>`+(P[k].o?`<div class="seg"><button type="button" data-m="m">מותאם אליי</button><button type="button" data-m="o">הדוגמה מהמחברת</button></div>`:'')+`<p class="txt"></p><div class="row"><button type="button" class="copy">העתקת הפרומפט</button></div>`;
+d.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode[k]=b.dataset.m;save();prompts()});d.querySelector('.copy').onclick=e=>copy(text(k),e.currentTarget)}
+d.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='o')===o));d.querySelector('.txt').textContent=text(k)})}
+
+const parts=[['מי אני','אני מורה למדעים','התפקיד קובע מאיזו נקודת מבט ייכתב התכנון.'],['למי','לתלמידים בכיתה ט','השכבה קובעת את רמת השפה ואת מורכבות הפעילויות.'],['מה','הנושא של זיהום אוויר','הנושא מכוון את המחברת למקורות התוכן.'],['החיבור','בדגש ובמיקוד על המיומנות הלשוניות','כאן קורה החיבור: המילים האלה שולחות את המחברת גם למסמך האוריינות.'],['איך זה ייראה','כתוב לי בתכנון מהן המטרות שיבואו לידי ביטוי','מבקשים שהחיבור יהיה כתוב וגלוי, כדי שאפשר יהיה לבדוק אותו.']];
+function part(){$('parts').innerHTML=parts.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===S.part}">${p[0]}</button>`).join('');const p=parts[S.part];$('partsay').innerHTML=`<mark>${p[1]}</mark> ${p[2]}`;
+$('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.part=+b.dataset.i;save();part();$('parts').children[S.part].focus()})}
+const needs=[['המחשה חזותית של תהליכים',['אינפוגרפיקה לתהליך מורכב, למשל היווצרות גשם חומצי','סקירת וידאו לתהליך דינמי שקשה לדמיין מטקסט','מפת חשיבה שמראה קשרים בין גורמים, נפגעים ופתרונות','קומיקס קצר שהופך רצף אירועים לסיפור']],['הקלה בקריאה של טקסט ארוך',['סקירה קולית קצרה, להאזנה לפני הדיון או במקום קריאה רציפה','סקירת וידאו עם קריינות ומעט טקסט על המסך','מצגת תמציתית עם כותרות ברורות במקום פסקאות']],['פירוק המשימה לשלבים',['דף אינטראקטיבי שמפרק משימה לצעדים קטנים','כרטיסי עזר למושגי היחידה','בוחן קצר בסוף כל תת-נושא, עם משוב מיידי']]];
+function roles(){$('rl').innerHTML=RO.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${S.roles.includes(i)}"><strong>${x[0]}</strong><span>התפקיד: <b>${x[1]}</b></span><small>${x[2]}</small></button>`).join('');
+$('rl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.roles=S.roles.includes(i)?S.roles.filter(x=>x!==i):[...S.roles,i].sort();save();roles();prompts();$('rl').children[i].focus()})}
+function need(){$('needsb').innerHTML=needs.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===S.need}">${n[0]}</button>`).join('');$('ans').innerHTML=`<strong>מה המחברת הציעה בדוגמה</strong><ul>${needs[S.need][1].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+$('needsb').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.need=+b.dataset.i;save();need();$('needsb').children[S.need].focus()})}
+const fig=(s,a,c,w,h)=>`<figure><button class="shot" type="button"><img src="img/${s}" alt="${a}" width="${w}" height="${h}"></button><figcaption>${c}</figcaption></figure>`;
+const prods=[['קומיקס',()=>`<div class="two"><div class="prompt" data-p="comic1"></div><div class="prompt" data-p="comic2"></div></div><div class="two">${fig('p3.png','צילום פרומפט תכנון הקומיקס','תכנון מילולי: ארבעה פאנלים, עמוד אחד.',1150,852)}${fig('p4.png','צילום פרומפט הפקת הקומיקס','רק אחרי שהתכנון מתאים, מבקשים להפיק.',1150,707)}</div><div class="two">${fig('comic.jpg','הקומיקס מה שעולה לאוויר, חוזר אלינו: מקורות הזיהום, גשם חומצי, אינוורסיה וחוק אוויר נקי','התוצר: "מה שעולה לאוויר, חוזר אלינו". לחיצה מגדילה.',1085,2003)}${fig('studio.png','פאנל הסטודיו עם סוגי התוצרים ושני התוצרים שנוצרו','התוצרים מופיעים בסטודיו, מתחת לכפתורים.',667,990)}</div>`],
+['תרגול אינטראקטיבי',()=>`<div class="two"><div class="prompt" data-p="ex1"></div><div class="prompt" data-p="ex2"></div></div><div class="two">${fig('p5.png','צילום פרומפט תכנון התרגול','מפרטים מה התרגול צריך לכלול.',1150,652)}${fig('p6.png','צילום פרומפט הפקת התרגול','אישור קצר, והתרגול נוצר בסטודיו.',1150,602)}</div>${fig('ex1.png','מסך הפתיחה של התרגול: שלוש רמות קושי וטיימר גמיש','התלמיד בוחר רמה: מתחילים, מתקדמים או מאתגרים. את הטיימר אפשר להשהות או להסתיר.',1568,407)}${fig('ex2.png','סרגל ההתקדמות וארבעת שלבי התרגול','13 משימות בארבעה שלבים, עם סרגל התקדמות.',1568,268)}`],
+['פודקאסט, תורכם',()=>`<p>את הפודקאסט השארנו לכם: מריצים את הפרומפט, מאשרים את התכנון, ולוחצים על "סקירה קולית" בסטודיו.</p><div class="prompt" data-p="pod"></div>`]];
+function prod(){$('prods').innerHTML=prods.map((p,i)=>`<button type="button" class="${i===S.prod?'main':''}" style="${i===S.prod?'background:var(--violet);color:#fff':'color:var(--plum);border-color:var(--violet)'}" data-i="${i}" aria-pressed="${i===S.prod}">${p[0]}</button>`).join('');$('prod').innerHTML=prods[S.prod][1]();
+$('prods').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.prod=+b.dataset.i;save();prod();$('prods').children[S.prod].focus()});prompts()}
+
+const names={literacy:'מקור אוריינות',subject:'תחום הדעת',plan:'פרומפט תכנון',approve:'אישור',needs:'צרכים ומענים',make:'הפקה'},ids=Object.keys(names);
+const AR=[[10,-20,285],[20,-55,95],[20,120,290],[30,-95,-30],[30,-5,120],[30,150,250],[38,-80,-20],[38,55,130],[38,165,225]];
+const pt=(r,a)=>(42+r*Math.cos(a*Math.PI/180)).toFixed(1)+' '+(42+r*Math.sin(a*Math.PI/180)).toFixed(1);
+const ring='<svg viewBox="0 0 84 84" aria-hidden="true"><g fill="none" stroke="#7a3f9e" stroke-width="3" stroke-linecap="round">'+AR.map(([r,a,b])=>`<path d="M${pt(r,a)}A${r} ${r} 0 ${b-a>180?1:0} 1 ${pt(r,b)}"/>`).join('')+'</g></svg>';
+ids.forEach(i=>{const s=$(i);s.querySelector('.node').innerHTML=ring;const b=document.createElement('button');b.type='button';b.className='check';b.onclick=()=>{S.done[i]=!S.done[i];save();prog()};s.querySelector('.b').append(b)});
+function prog(){$('nav').innerHTML='<button type="button" class="nv main">כרטיס ניווט</button>'+ids.map(i=>`<a href="#${i}" class="${S.done[i]?'done':''}">${names[i]}</a>`).join('');ids.forEach(i=>{$(i).classList.toggle('done',!!S.done[i]);const b=$(i).querySelector('.check');b.textContent=S.done[i]?'השלב בוצע':'סימון: עשיתי את השלב';b.setAttribute('aria-pressed',!!S.done[i])});
+const n=ids.filter(i=>S.done[i]).length;$('count').textContent=n===6?'השלמתם את כל ששת השלבים.':`השלמתם ${n} מתוך 6 שלבים.`}
+$('allcopy').onclick=e=>copy(Object.keys(P).map(k=>P[k].t+':\n'+P[k].m()).join('\n\n'),e.currentTarget);
+document.addEventListener('click',e=>{const s=e.target.closest('.shot');if(s){const m=s.querySelector('img');$('dimg').src=m.src;$('dimg').alt=m.alt;$('dlg').showModal()}else if(e.target===$('dlg')||e.target.id==='dx')$('dlg').close()});
+document.addEventListener('click',e=>{if(e.target.closest('.nv'))$('nvd').showModal();else if(e.target===$('nvd')||e.target.id==='nvx')$('nvd').close();else if(e.target.classList.contains('ncopy'))copy(e.target.previousElementSibling.textContent,e.target)});
+$('nvs').hidden=false;$('nvs').onclick=()=>{const l=document.createElement('a');l.href='card.pdf';l.download='כרטיס ניווט למורה.pdf';document.body.append(l);l.click();l.remove();$('nvm').textContent='הכרטיס ירד. מדפיסים אותו על דף A4.'};
+roles();part();need();prod();prog();
+}
+</script>
+</body>
+</html>
