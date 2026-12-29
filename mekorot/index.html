@@ -102,7 +102,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
 nav div{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
 nav a{flex:none;color:var(--plum);text-decoration:none;font-weight:600;padding:8px 14px;border-radius:10px;min-height:44px}
-nav a.done{background:var(--lilac)} nav a.done::after{content:" בוצע";color:var(--violet);font-weight:700}
 </style>
 <section class="mine" id="mine"><div class="wrap">
 <h2>קודם, החומר שלכם</h2>
@@ -122,8 +121,7 @@ nav a.done{background:var(--lilac)} nav a.done::after{content:" בוצע";color:
 main{padding-block:32px 60px}
 .step{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:24px;position:relative}
 .step>.node{position:relative}
-.step>.node::before{content:"";position:absolute;top:0;bottom:0;right:37px;width:9px;border-radius:5px;background:var(--line)}
-.step.done>.node::before{background:repeating-linear-gradient(180deg,#cfa6e6 0 8px,#7a3f9e 8px 17px)}
+.step>.node::before{content:"";position:absolute;top:0;bottom:0;right:37px;width:9px;border-radius:5px;background:repeating-linear-gradient(180deg,#cfa6e6 0 8px,#7a3f9e 8px 17px)}
 .step>.node svg{position:relative;width:84px;height:84px;display:block;background:var(--bg);border-radius:50%}
 .step .b{padding-bottom:72px;display:grid;gap:22px}
 .step h2{padding-top:12px}
@@ -138,13 +136,11 @@ ol.do{margin:0;padding-inline-start:26px;display:grid;gap:10px} ol.do li::marker
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .prompt .copy{background:var(--apricot);border-color:var(--apricot);color:var(--plum)}
 .why{border-top:3px solid var(--apricot);padding-top:12px;font-size:18px}
-.check{justify-self:start}
-.step.done .check{background:var(--violet);color:#fff}
 .parts{display:flex;flex-wrap:wrap;gap:10px}.parts button[aria-pressed=true]{background:var(--lilac)}
 mark{background:var(--apricot);color:var(--plum);border-radius:4px;padding:0 3px}
 .needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.needs button{text-align:start;padding:16px 18px;font-size:19px;line-height:1.35}.needs button[aria-pressed=true]{background:var(--violet);color:#fff}
 .ans{background:var(--lilac);border-radius:14px;padding:22px 24px}.ans ul{margin:10px 0 0;padding-inline-start:22px;display:grid;gap:8px}
+.needs button{text-align:start;padding:16px 18px;font-size:19px;line-height:1.35}.needs button[aria-pressed=true]{background:var(--violet);color:#fff}
 dialog{border:0;padding:0;border-radius:14px;max-width:min(96vw,1200px);max-height:94vh;overflow:auto;background:#fff}
 dialog::backdrop{background:#3a1c46cc}dialog button{position:sticky;top:8px;margin:8px;z-index:1}
 @media(max-width:600px){.step{grid-template-columns:44px minmax(0,1fr);column-gap:12px}.step>.node svg{width:44px;height:44px}.step>.node::before{right:18px;width:7px}}
@@ -215,6 +211,7 @@ dialog::backdrop{background:#3a1c46cc}dialog button{position:sticky;top:8px;marg
 <p>מתארים למחברת מה התלמידים צריכים, ומבקשים שתתכנן מענים מתוך הסטודיו.</p>
 <div class="prompt" data-p="needs"></div>
 <figure><button class="shot" type="button"><img src="img/p2.png" alt="צילום הפרומפט על צורכי התלמידים" width="1150" height="645"></button><figcaption>הפרומפט במחברת הדוגמה: שלושה צרכים ובקשה אחת.</figcaption></figure>
+
 <div style="display:grid;gap:12px"><h3>מה התלמיד שלכם צריך?</h3><div class="needs" id="needsb"></div><div class="ans" id="ans" aria-live="polite"></div></div>
 <p class="why">מתארים צורך, לא מתייגים תלמיד. את התוצרים אפשר להציע לכל הכיתה, וכל אחד בוחר מאיפה להתחיל.</p>
 </div></section>
@@ -229,14 +226,10 @@ dialog::backdrop{background:#3a1c46cc}dialog button{position:sticky;top:8px;marg
 </main>
 
 <style>
-.end{background:var(--lilac);padding-block:52px}.end .two{align-items:center}
-.end textarea{font:inherit;color:inherit;width:100%;min-height:96px;border:2px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.end{background:var(--lilac);padding-block:52px}
 footer{padding-block:22px;font-size:16px}
 </style>
-<section class="end"><div class="wrap two">
-<div style="display:grid;gap:14px"><h2>איזה תלמיד שלי ירוויח מזה מחר בבוקר?</h2><p id="count" style="font-weight:700"></p></div>
-<div style="display:grid;gap:10px"><label for="f-plan" style="font-weight:600">מחר בבוקר אני אנסה את זה עם</label><textarea id="f-plan" placeholder="קבוצה או כיתה, באיזה שיעור, ואיזה תוצר"></textarea><button type="button" class="main" id="allcopy" style="justify-self:start">העתקת כל הפרומפטים שלי</button></div>
-</div></section>
+<section class="end"><div class="wrap" style="display:grid;gap:14px"><h2>כל הפרומפטים במקום אחד</h2><p>מעתיקים את כולם יחד, אחרי שהם הותאמו למקצוע ולכיתה שלכם.</p><button type="button" class="main" id="allcopy" style="justify-self:start">העתקת כל הפרומפטים שלי</button></div></section>
 <footer class="wrap"><p>צילומי המסך הם ממחברת הדוגמה, דצמבר 2026, והממשק עשוי להשתנות. NotebookLM מופיע היום בממשק בשם Gemini Notebook.</p></footer>
 <style>
 #nvd{width:min(94vw,820px);padding:26px max(4vw,20px) 30px}
@@ -252,11 +245,11 @@ nav button.nv{flex:none}
 <script>
 {
 const $=i=>document.getElementById(i),K='mekorot-guide-1';
-let S={done:{},mode:{},f:{},need:0,prod:0,part:0};
+let S={mode:{},f:{},need:0,prod:0,part:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const F=['f-subj','f-grade','f-topic','f-skill','f-plan'];
-F.forEach(i=>{if(S.f[i]!=null)$(i).value=S.f[i];$(i).addEventListener('input',()=>{S.f[i]=$(i).value;save();if(i!=='f-plan')prompts()})});
+const F=['f-subj','f-grade','f-topic','f-skill'];
+F.forEach(i=>{if(S.f[i]!=null)$(i).value=S.f[i];$(i).addEventListener('input',()=>{S.f[i]=$(i).value;save();prompts()})});
 const v=i=>$(i).value.trim();
 const T=()=>v('f-topic')||'הנושא שלי';
 const RO=[
@@ -287,10 +280,10 @@ const parts=[['מי אני','אני מורה למדעים','התפקיד קוב�
 function part(){$('parts').innerHTML=parts.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===S.part}">${p[0]}</button>`).join('');const p=parts[S.part];$('partsay').innerHTML=`<mark>${p[1]}</mark> ${p[2]}`;
 $('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.part=+b.dataset.i;save();part();$('parts').children[S.part].focus()})}
 const needs=[['המחשה חזותית של תהליכים',['אינפוגרפיקה לתהליך מורכב, למשל היווצרות גשם חומצי','סקירת וידאו לתהליך דינמי שקשה לדמיין מטקסט','מפת חשיבה שמראה קשרים בין גורמים, נפגעים ופתרונות','קומיקס קצר שהופך רצף אירועים לסיפור']],['הקלה בקריאה של טקסט ארוך',['סקירה קולית קצרה, להאזנה לפני הדיון או במקום קריאה רציפה','סקירת וידאו עם קריינות ומעט טקסט על המסך','מצגת תמציתית עם כותרות ברורות במקום פסקאות']],['פירוק המשימה לשלבים',['דף אינטראקטיבי שמפרק משימה לצעדים קטנים','כרטיסי עזר למושגי היחידה','בוחן קצר בסוף כל תת-נושא, עם משוב מיידי']]];
-function roles(){$('rl').innerHTML=RO.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${S.roles.includes(i)}"><strong>${x[0]}</strong><span>התפקיד: <b>${x[1]}</b></span><small>${x[2]}</small></button>`).join('');
-$('rl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.roles=S.roles.includes(i)?S.roles.filter(x=>x!==i):[...S.roles,i].sort();save();roles();prompts();$('rl').children[i].focus()})}
 function need(){$('needsb').innerHTML=needs.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===S.need}">${n[0]}</button>`).join('');$('ans').innerHTML=`<strong>מה המחברת הציעה בדוגמה</strong><ul>${needs[S.need][1].map(x=>`<li>${x}</li>`).join('')}</ul>`;
 $('needsb').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.need=+b.dataset.i;save();need();$('needsb').children[S.need].focus()})}
+function roles(){$('rl').innerHTML=RO.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${S.roles.includes(i)}"><strong>${x[0]}</strong><span>התפקיד: <b>${x[1]}</b></span><small>${x[2]}</small></button>`).join('');
+$('rl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.roles=S.roles.includes(i)?S.roles.filter(x=>x!==i):[...S.roles,i].sort();save();roles();prompts();$('rl').children[i].focus()})}
 const fig=(s,a,c,w,h)=>`<figure><button class="shot" type="button"><img src="img/${s}" alt="${a}" width="${w}" height="${h}"></button><figcaption>${c}</figcaption></figure>`;
 const prods=[['קומיקס',()=>`<div class="two"><div class="prompt" data-p="comic1"></div><div class="prompt" data-p="comic2"></div></div><div class="two">${fig('p3.png','צילום פרומפט תכנון הקומיקס','תכנון מילולי: ארבעה פאנלים, עמוד אחד.',1150,852)}${fig('p4.png','צילום פרומפט הפקת הקומיקס','רק אחרי שהתכנון מתאים, מבקשים להפיק.',1150,707)}</div><div class="two">${fig('comic.jpg','הקומיקס מה שעולה לאוויר, חוזר אלינו: מקורות הזיהום, גשם חומצי, אינוורסיה וחוק אוויר נקי','התוצר: "מה שעולה לאוויר, חוזר אלינו". לחיצה מגדילה.',1085,2003)}${fig('studio.png','פאנל הסטודיו עם סוגי התוצרים ושני התוצרים שנוצרו','התוצרים מופיעים בסטודיו, מתחת לכפתורים.',667,990)}</div>`],
 ['תרגול אינטראקטיבי',()=>`<div class="two"><div class="prompt" data-p="ex1"></div><div class="prompt" data-p="ex2"></div></div><div class="two">${fig('p5.png','צילום פרומפט תכנון התרגול','מפרטים מה התרגול צריך לכלול.',1150,652)}${fig('p6.png','צילום פרומפט הפקת התרגול','אישור קצר, והתרגול נוצר בסטודיו.',1150,602)}</div>${fig('ex1.png','מסך הפתיחה של התרגול: שלוש רמות קושי וטיימר גמיש','התלמיד בוחר רמה: מתחילים, מתקדמים או מאתגרים. את הטיימר אפשר להשהות או להסתיר.',1568,407)}${fig('ex2.png','סרגל ההתקדמות וארבעת שלבי התרגול','13 משימות בארבעה שלבים, עם סרגל התקדמות.',1568,268)}`],
@@ -302,14 +295,13 @@ const names={literacy:'מקור אוריינות',subject:'תחום הדעת',pl
 const AR=[[10,-20,285],[20,-55,95],[20,120,290],[30,-95,-30],[30,-5,120],[30,150,250],[38,-80,-20],[38,55,130],[38,165,225]];
 const pt=(r,a)=>(42+r*Math.cos(a*Math.PI/180)).toFixed(1)+' '+(42+r*Math.sin(a*Math.PI/180)).toFixed(1);
 const ring='<svg viewBox="0 0 84 84" aria-hidden="true"><g fill="none" stroke="#7a3f9e" stroke-width="3" stroke-linecap="round">'+AR.map(([r,a,b])=>`<path d="M${pt(r,a)}A${r} ${r} 0 ${b-a>180?1:0} 1 ${pt(r,b)}"/>`).join('')+'</g></svg>';
-ids.forEach(i=>{const s=$(i);s.querySelector('.node').innerHTML=ring;const b=document.createElement('button');b.type='button';b.className='check';b.onclick=()=>{S.done[i]=!S.done[i];save();prog()};s.querySelector('.b').append(b)});
-function prog(){$('nav').innerHTML='<button type="button" class="nv main">כרטיס ניווט</button>'+ids.map(i=>`<a href="#${i}" class="${S.done[i]?'done':''}">${names[i]}</a>`).join('');ids.forEach(i=>{$(i).classList.toggle('done',!!S.done[i]);const b=$(i).querySelector('.check');b.textContent=S.done[i]?'השלב בוצע':'סימון: עשיתי את השלב';b.setAttribute('aria-pressed',!!S.done[i])});
-const n=ids.filter(i=>S.done[i]).length;$('count').textContent=n===6?'השלמתם את כל ששת השלבים.':`השלמתם ${n} מתוך 6 שלבים.`}
+ids.forEach(i=>$(i).querySelector('.node').innerHTML=ring);
+$('nav').innerHTML='<button type="button" class="nv main">כרטיס ניווט</button>'+ids.map(i=>`<a href="#${i}">${names[i]}</a>`).join('');
 $('allcopy').onclick=e=>copy(Object.keys(P).map(k=>P[k].t+':\n'+P[k].m()).join('\n\n'),e.currentTarget);
 document.addEventListener('click',e=>{const s=e.target.closest('.shot');if(s){const m=s.querySelector('img');$('dimg').src=m.src;$('dimg').alt=m.alt;$('dlg').showModal()}else if(e.target===$('dlg')||e.target.id==='dx')$('dlg').close()});
 document.addEventListener('click',e=>{if(e.target.closest('.nv'))$('nvd').showModal();else if(e.target===$('nvd')||e.target.id==='nvx')$('nvd').close();else if(e.target.classList.contains('ncopy'))copy(e.target.previousElementSibling.textContent,e.target)});
 $('nvs').hidden=false;$('nvs').onclick=()=>{const l=document.createElement('a');l.href='card.pdf';l.download='כרטיס ניווט למורה.pdf';document.body.append(l);l.click();l.remove();$('nvm').textContent='הכרטיס ירד. מדפיסים אותו על דף A4.'};
-roles();part();need();prod();prog();
+roles();part();need();prod();
 }
 </script>
 </body>
