@@ -219,8 +219,7 @@ dialog::backdrop{background:#3a1c46cc}dialog button{position:sticky;top:8px;marg
 <section class="step" id="make"><div class="node"></div><div class="b">
 <h2>מפיקים בסטודיו</h2>
 <p>עובדים בשתי פעימות: קודם מתכננים את התוצר במילים, ורק אחרי שהתכנון טוב מבקשים ליצור אותו.</p>
-<div class="seg" id="prods" style="--x:1"></div>
-<div id="prod" style="display:grid;gap:22px"></div>
+<div id="prod" style="display:grid;gap:56px"></div>
 <p class="why">תוכן שנוצר בבינה מלאכותית עלול לכלול טעויות. לפני שמחלקים לתלמידים, קוראים כל בועה ופותרים את התרגול עד הסוף.</p>
 </div></section>
 </main>
@@ -245,7 +244,7 @@ nav button.nv{flex:none}
 <script>
 {
 const $=i=>document.getElementById(i),K='mekorot-guide-1';
-let S={mode:{},f:{},need:0,prod:0,part:0};
+let S={mode:{},f:{},need:0,part:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const F=['f-subj','f-grade','f-topic','f-skill'];
@@ -286,10 +285,9 @@ function roles(){$('rl').innerHTML=RO.map((x,i)=>`<button type="button" data-i="
 $('rl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.roles=S.roles.includes(i)?S.roles.filter(x=>x!==i):[...S.roles,i].sort();save();roles();prompts();$('rl').children[i].focus()})}
 const fig=(s,a,c,w,h)=>`<figure><button class="shot" type="button"><img src="img/${s}" alt="${a}" width="${w}" height="${h}"></button><figcaption>${c}</figcaption></figure>`;
 const prods=[['קומיקס',()=>`<div class="two"><div class="prompt" data-p="comic1"></div><div class="prompt" data-p="comic2"></div></div><div class="two">${fig('p3.png','צילום פרומפט תכנון הקומיקס','תכנון מילולי: ארבעה פאנלים, עמוד אחד.',1150,852)}${fig('p4.png','צילום פרומפט הפקת הקומיקס','רק אחרי שהתכנון מתאים, מבקשים להפיק.',1150,707)}</div><div class="two">${fig('comic.jpg','הקומיקס מה שעולה לאוויר, חוזר אלינו: מקורות הזיהום, גשם חומצי, אינוורסיה וחוק אוויר נקי','התוצר: "מה שעולה לאוויר, חוזר אלינו". לחיצה מגדילה.',1085,2003)}${fig('studio.png','פאנל הסטודיו עם סוגי התוצרים ושני התוצרים שנוצרו','התוצרים מופיעים בסטודיו, מתחת לכפתורים.',667,990)}</div>`],
-['תרגול אינטראקטיבי',()=>`<div class="two"><div class="prompt" data-p="ex1"></div><div class="prompt" data-p="ex2"></div></div><div class="two">${fig('p5.png','צילום פרומפט תכנון התרגול','מפרטים מה התרגול צריך לכלול.',1150,652)}${fig('p6.png','צילום פרומפט הפקת התרגול','אישור קצר, והתרגול נוצר בסטודיו.',1150,602)}</div>${fig('ex1.png','מסך הפתיחה של התרגול: שלוש רמות קושי וטיימר גמיש','התלמיד בוחר רמה: מתחילים, מתקדמים או מאתגרים. את הטיימר אפשר להשהות או להסתיר.',1568,407)}${fig('ex2.png','סרגל ההתקדמות וארבעת שלבי התרגול','13 משימות בארבעה שלבים, עם סרגל התקדמות.',1568,268)}`],
+['אתר תרגול אינטראקטיבי',()=>`<div class="two"><div class="prompt" data-p="ex1"></div><div class="prompt" data-p="ex2"></div></div><div class="two">${fig('p5.png','צילום פרומפט תכנון התרגול','מפרטים מה התרגול צריך לכלול.',1150,652)}${fig('p6.png','צילום פרומפט הפקת התרגול','אישור קצר, והתרגול נוצר בסטודיו.',1150,602)}</div>${fig('ex1.png','מסך הפתיחה של התרגול: שלוש רמות קושי וטיימר גמיש','התלמיד בוחר רמה: מתחילים, מתקדמים או מאתגרים. את הטיימר אפשר להשהות או להסתיר.',1568,407)}${fig('ex2.png','סרגל ההתקדמות וארבעת שלבי התרגול','13 משימות בארבעה שלבים, עם סרגל התקדמות.',1568,268)}`],
 ['פודקאסט, תורכם',()=>`<p>את הפודקאסט השארנו לכם: מריצים את הפרומפט, מאשרים את התכנון, ולוחצים על "סקירה קולית" בסטודיו.</p><div class="prompt" data-p="pod"></div>`]];
-function prod(){$('prods').innerHTML=prods.map((p,i)=>`<button type="button" class="${i===S.prod?'main':''}" style="${i===S.prod?'background:var(--violet);color:#fff':'color:var(--plum);border-color:var(--violet)'}" data-i="${i}" aria-pressed="${i===S.prod}">${p[0]}</button>`).join('');$('prod').innerHTML=prods[S.prod][1]();
-$('prods').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.prod=+b.dataset.i;save();prod();$('prods').children[S.prod].focus()});prompts()}
+function prod(){$('prod').innerHTML=prods.map(p=>`<div style="display:grid;gap:22px"><h3 style="font-size:44px;color:var(--violet)">${p[0]}</h3>${p[1]()}</div>`).join('');prompts()}
 
 const names={literacy:'מקור אוריינות',subject:'תחום הדעת',plan:'פרומפט תכנון',approve:'אישור',needs:'צרכים ומענים',make:'הפקה'},ids=Object.keys(names);
 const AR=[[10,-20,285],[20,-55,95],[20,120,290],[30,-95,-30],[30,-5,120],[30,150,250],[38,-80,-20],[38,55,130],[38,165,225]];
